@@ -13,7 +13,13 @@
 
 .link {
     fill: none;
+    pointer-events: none;
     transition: stroke-opacity 0.3s ease;
+}
+
+.link-hit {
+    fill: none;
+    stroke: transparent;
     cursor: pointer;
 }
 

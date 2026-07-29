@@ -129,6 +129,17 @@ body {
     align-items: baseline;
     gap: 8px;
     margin-bottom: 4px;
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 2px 4px;
+    margin-left: -4px;
+    margin-right: -4px;
+    transition: background-color 0.2s ease;
+}
+
+.sankey-legend-row.highlighted {
+    background-color: rgba(0, 0, 0, 0.06);
+    font-weight: 500;
 }
 
 .sankey-legend-dot {

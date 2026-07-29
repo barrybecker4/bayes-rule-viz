@@ -16,7 +16,9 @@ export default {
                     v-for="entry in legendRows"
                     :key="entry.id"
                     class="sankey-legend-row"
-                    :class="{ alert: entry.alert }">
+                    :class="{ alert: entry.alert, highlighted: highlightedId === entry.id }"
+                    @mouseenter="$emit('highlight', entry.id)"
+                    @mouseleave="$emit('unhighlight', entry.id)">
                     <span
                         class="sankey-legend-dot"
                         :style="{ background: entry.dotColor, opacity: entry.dotOpacity }">

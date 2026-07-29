@@ -40,7 +40,7 @@ export function initVennSvg(el, totalPopulation, handlers) {
         const c = handlers.getTooltipCounts();
         return "Whole population: " + c.totalPopulation.toLocaleString() +
             " people. Those outside the red circle are healthy.";
-    }, diseaseConsts.WHOLE_POPULATION);
+    }, diseaseConsts.HEALTHY_TEST_NEG);
 
     svg.append("circle")
         .attr("class", diseaseConsts.WHOLE_POPULATION)
