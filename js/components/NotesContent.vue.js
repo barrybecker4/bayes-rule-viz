@@ -20,7 +20,7 @@ export default {
                            </li>
                            <li><strong>p(<span class="positive">positive</span>)</strong>: 
                                The total probability of testing positive, calculated as 
-                               <span class="formula">{{this.testPositive.toLocaleString()}} / {{this.totalPopulation.toLocaleString()}} = {{this.probPositive}}</span>
+                               <span class="formula">{{testPositive.toLocaleString()}} / {{totalPopulation.toLocaleString()}} = {{probPositive}}</span>
                            </li>
                       </ul>
                   </div>
@@ -45,14 +45,14 @@ export default {
               </div>
           </div>`,
 
-     props: {
-         testPositive: 0,
-         totalPopulation: 1,
-     },
+    props: {
+        testPositive: { type: Number, required: true },
+        totalPopulation: { type: Number, required: true },
+    },
 
-     computed: {
-         probPositive: function() {
+    computed: {
+        probPositive() {
             return diseaseConsts.format(this.testPositive / this.totalPopulation, 4);
-         }
-     },
+        },
+    },
 }

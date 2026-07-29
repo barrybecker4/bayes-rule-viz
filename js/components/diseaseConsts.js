@@ -4,6 +4,8 @@ const HEALTHY_COLOR = "#388e3c";         // More accessible green
 const POSITIVE_COLOR = "#f57c00";        // Amber for positive
 const TEST_NEG_HEALTHY_COLOR = "#4caf50"; // Lighter green
 const TEST_NEG_DISEASED_COLOR = "#e57373"; // Lighter red
+const DISEASED_TEST_POS_COLOR = "#ffaa00"; // Diseased ∩ positive overlap
+const HEALTHY_TEST_POS_COLOR = "#55ee00";  // Healthy ∩ positive overlap
 
 const DISEASED = "diseased";
 const HEALTHY = "healthy";
@@ -33,6 +35,8 @@ export default  {
     DISEASED_COLOR,
     TEST_NEG_HEALTHY_COLOR,
     TEST_NEG_DISEASED_COLOR,
+    DISEASED_TEST_POS_COLOR,
+    HEALTHY_TEST_POS_COLOR,
 
     format,
 }

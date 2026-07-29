@@ -13,7 +13,7 @@ export default {
                     be surprisingly different from what you'd expect.
                 </p>
    
-                <p>In this simulation, we're looking at a population of <span id="total-population"></span> people.
+                <p>In this simulation, we're looking at a population of {{totalPopulation.toLocaleString()}} people.
                     Let <span class="diseased">D</span> = <span class="diseased">Diseased</span>
                     and <span class="healthy">H</span> = <span class="healthy">Healthy</span>.
                 </p>
@@ -23,4 +23,8 @@ export default {
                 </p>
             </div>
        </div>`,
- }
+
+    props: {
+        totalPopulation: { type: Number, required: true },
+    },
+}
