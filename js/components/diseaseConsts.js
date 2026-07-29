@@ -22,10 +22,18 @@ const HEALTHY_TEST_POS = HEALTHY + "--" + TEST_POS;
 const DISEASED_TEST_NEG = DISEASED + "--" + TEST_NEG;
 const HEALTHY_TEST_NEG = HEALTHY + "--" + TEST_NEG;
 
+/** Probability-term highlight IDs (labels / formula only — not diagram outcomes). */
+const PROB_D = "prob-d";
+const PROB_D_GIVEN_POS = "prob-d-given-pos";
+const PROB_POS_GIVEN_D = "prob-pos-given-d";
+const PROB_POS = "prob-pos";
+const PROB_NEG_GIVEN_H = "prob-neg-given-h";
+
 export default {
     DISEASED, HEALTHY,
     TEST_POS, TEST_NEG, WHOLE_POPULATION,
     DISEASED_TEST_POS, HEALTHY_TEST_POS, DISEASED_TEST_NEG, HEALTHY_TEST_NEG,
+    PROB_D, PROB_D_GIVEN_POS, PROB_POS_GIVEN_D, PROB_POS, PROB_NEG_GIVEN_H,
     NODES: [
         { "node": 0, "id": DISEASED, "name": "Diseased" },
         { "node": 1, "id": HEALTHY, "name": "Healthy" },

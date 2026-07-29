@@ -8,19 +8,59 @@ export default {
                   <div class="note-section">
                       <h4>Terminology</h4>
                       <ul>
-                          <li><strong>p(<span class="diseased">D</span>)</strong>:
+                          <li>
+                               <strong>
+                                   <span class="prob-term"
+                                         :class="{ highlighted: highlightedProbId === ids.PROB_D }"
+                                         @mouseenter="emitHighlight(ids.PROB_D)"
+                                         @mouseleave="emitUnhighlight">
+                                       p(<span class="diseased">D</span>)
+                                   </span>
+                               </strong>:
                                prevalence, the base rate (prior).
                            </li>
-                           <li><strong>p(<span class="diseased">D</span>|<span class="positive">positive</span>)</strong>:
+                           <li>
+                               <strong>
+                                   <span class="prob-term"
+                                         :class="{ highlighted: highlightedProbId === ids.PROB_D_GIVEN_POS }"
+                                         @mouseenter="emitHighlight(ids.PROB_D_GIVEN_POS)"
+                                         @mouseleave="emitUnhighlight">
+                                       p(<span class="diseased">D</span>|<span class="positive">positive</span>)
+                                   </span>
+                               </strong>:
                                probability of having the disease given a positive test — what we want.
                            </li>
-                           <li><strong>p(<span class="positive">positive</span>|<span class="diseased">D</span>)</strong>:
+                           <li>
+                               <strong>
+                                   <span class="prob-term"
+                                         :class="{ highlighted: highlightedProbId === ids.PROB_POS_GIVEN_D }"
+                                         @mouseenter="emitHighlight(ids.PROB_POS_GIVEN_D)"
+                                         @mouseleave="emitUnhighlight">
+                                       p(<span class="positive">positive</span>|<span class="diseased">D</span>)
+                                   </span>
+                               </strong>:
                                test sensitivity.
                            </li>
-                           <li><strong>p(<span class="negative">negative</span>|<span class="healthy">H</span>)</strong>:
+                           <li>
+                               <strong>
+                                   <span class="prob-term"
+                                         :class="{ highlighted: highlightedProbId === ids.PROB_NEG_GIVEN_H }"
+                                         @mouseenter="emitHighlight(ids.PROB_NEG_GIVEN_H)"
+                                         @mouseleave="emitUnhighlight">
+                                       p(<span class="negative">negative</span>|<span class="healthy">H</span>)
+                                   </span>
+                               </strong>:
                                test specificity.
                            </li>
-                           <li><strong>p(<span class="positive">positive</span>)</strong>:
+                           <li>
+                               <strong>
+                                   <span class="prob-term"
+                                         :class="{ highlighted: highlightedProbId === ids.PROB_POS }"
+                                         @mouseenter="emitHighlight(ids.PROB_POS)"
+                                         @mouseleave="emitUnhighlight">
+                                       p(<span class="positive">positive</span>)
+                                   </span>
+                               </strong>:
                                total probability of testing positive,
                                <span class="formula">{{testPositive.toLocaleString()}} / {{totalPopulation.toLocaleString()}} = {{probPositive}}</span>
                            </li>
@@ -41,6 +81,28 @@ export default {
     props: {
         testPositive: { type: Number, required: true },
         totalPopulation: { type: Number, required: true },
+        highlightedProbId: { default: null },
+    },
+
+    data() {
+        return {
+            ids: {
+                PROB_D: diseaseConsts.PROB_D,
+                PROB_D_GIVEN_POS: diseaseConsts.PROB_D_GIVEN_POS,
+                PROB_POS_GIVEN_D: diseaseConsts.PROB_POS_GIVEN_D,
+                PROB_POS: diseaseConsts.PROB_POS,
+                PROB_NEG_GIVEN_H: diseaseConsts.PROB_NEG_GIVEN_H,
+            },
+        };
+    },
+
+    methods: {
+        emitHighlight(id) {
+            this.$emit('highlight-prob', id);
+        },
+        emitUnhighlight() {
+            this.$emit('unhighlight-prob');
+        },
     },
 
     computed: {

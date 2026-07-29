@@ -32,7 +32,7 @@ table.fraction {
     font-weight: bold;
     padding: 0 5px;
     border-radius: 4px;
-    transition: color 0.25s ease;
+    transition: color 0.25s ease, background-color 0.2s ease;
 }
 
 .prob-diseased-worry {
@@ -55,4 +55,12 @@ table.fraction {
     padding: 2px 5px;
     border-radius: 3px;
     background: rgba(0,0,0,0.05);
+    transition: background-color 0.2s ease;
+}
+
+.prob-positive.highlighted,
+.prob-diseased.highlighted,
+.prob-pos-given-diseased.highlighted,
+.prob-diseased-result.highlighted {
+    background-color: rgba(0, 0, 0, 0.12);
 }

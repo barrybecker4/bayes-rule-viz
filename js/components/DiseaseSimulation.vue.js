@@ -24,21 +24,43 @@ export default {
             <div class="inputs">
                 <div class="input-line">
                     <div class="input-header">
-                        <label for="probability-diseased-slider">Disease prevalence in population</label>
+                        <label for="probability-diseased-slider">
+                            Disease prevalence in population —
+                            <span class="prob-term"
+                                  :class="{ highlighted: highlightedProbId === probIds.PROB_D }"
+                                  @mouseenter="onHighlightProb(probIds.PROB_D)"
+                                  @mouseleave="onUnhighlightProb">
+                                p(<span class="diseased">D</span>)
+                            </span>
+                        </label>
                         <span id="probability-diseased" class="slider-value">{{initialPctDiseased}}%</span>
                     </div>
                     <div id="probability-diseased-slider" class="slider"></div>
                 </div>
                 <div class="input-line">
                     <div class="input-header">
-                        <label for="test-accuracy-slider">Test accuracy (sensitivity &amp; specificity)</label>
+                        <label for="test-accuracy-slider">
+                            Test accuracy (sensitivity &amp; specificity) —
+                            <span class="prob-term"
+                                  :class="{ highlighted: highlightedProbId === probIds.PROB_POS_GIVEN_D }"
+                                  @mouseenter="onHighlightProb(probIds.PROB_POS_GIVEN_D)"
+                                  @mouseleave="onUnhighlightProb">
+                                p(<span class="positive">positive</span>|<span class="diseased">D</span>)
+                            </span>
+                        </label>
                         <span id="test-accuracy" class="slider-value">{{initialTestAccuracy}}%</span>
                     </div>
                     <div id="test-accuracy-slider" class="slider"></div>
                 </div>
             </div>
             
-            <bayes-rule-view :stats="stats" :total-population="totalPopulation"></bayes-rule-view>
+            <bayes-rule-view
+                :stats="stats"
+                :total-population="totalPopulation"
+                :highlighted-prob-id="highlightedProbId"
+                @highlight-prob="onHighlightProb"
+                @unhighlight-prob="onUnhighlightProb">
+            </bayes-rule-view>
             
             <div class="visualization-container">
                 <sankey-view
@@ -57,7 +79,13 @@ export default {
                 </venn-diagram-view>
             </div>
             
-            <notes-content :test-positive="stats.testPositive" :total-population="totalPopulation"></notes-content>
+            <notes-content
+                :test-positive="stats.testPositive"
+                :total-population="totalPopulation"
+                :highlighted-prob-id="highlightedProbId"
+                @highlight-prob="onHighlightProb"
+                @unhighlight-prob="onUnhighlightProb">
+            </notes-content>
         </div>`,
 
     props: {
@@ -82,6 +110,11 @@ export default {
             probDiseased,
             testAccuracy,
             highlightedId: null,
+            highlightedProbId: null,
+            probIds: {
+                PROB_D: diseaseConsts.PROB_D,
+                PROB_POS_GIVEN_D: diseaseConsts.PROB_POS_GIVEN_D,
+            },
         };
     },
 
@@ -185,6 +218,14 @@ export default {
 
         onUnhighlight() {
             this.highlightedId = null;
+        },
+
+        onHighlightProb(id) {
+            this.highlightedProbId = id;
+        },
+
+        onUnhighlightProb() {
+            this.highlightedProbId = null;
         },
     },
 }

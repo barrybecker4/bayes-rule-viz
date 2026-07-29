@@ -6,25 +6,74 @@ export default {
        <table class="bayes-rule-exp" align="center" cellpadding="0" cellspacing="0">
            <tr>
                <td rowspan="2" nowrap="nowrap">
-                   p(<span class="diseased">D</span>|<span class="positive">positive</span>)&nbsp; = &nbsp;
+                   <span class="prob-term"
+                         :class="{ highlighted: highlightedProbId === ids.PROB_D_GIVEN_POS }"
+                         @mouseenter="emitHighlight(ids.PROB_D_GIVEN_POS)"
+                         @mouseleave="emitUnhighlight">
+                       p(<span class="diseased">D</span>|<span class="positive">positive</span>)
+                   </span>&nbsp; = &nbsp;
                </td>
                <td class="numerator">
-                   p(<span class="diseased">D</span>) &nbsp; p(<span class="positive">positive</span>|<span class="diseased">D</span>)
+                   <span class="prob-term"
+                         :class="{ highlighted: highlightedProbId === ids.PROB_D }"
+                         @mouseenter="emitHighlight(ids.PROB_D)"
+                         @mouseleave="emitUnhighlight">
+                       p(<span class="diseased">D</span>)
+                   </span>
+                   &nbsp;
+                   <span class="prob-term"
+                         :class="{ highlighted: highlightedProbId === ids.PROB_POS_GIVEN_D }"
+                         @mouseenter="emitHighlight(ids.PROB_POS_GIVEN_D)"
+                         @mouseleave="emitUnhighlight">
+                       p(<span class="positive">positive</span>|<span class="diseased">D</span>)
+                   </span>
                </td>
                <td rowspan="2" nowrap="nowrap"> &nbsp; = &nbsp;</td>
-               <td class="numerator"><span class="prob-diseased">
-                   {{probDiseasedTxt}}</span> * <span class="prob-pos-given-diseased">{{probPositiveGivenDiseasedTxt}}</span>
+               <td class="numerator">
+                   <span class="prob-diseased prob-term"
+                         :class="{ highlighted: highlightedProbId === ids.PROB_D }"
+                         @mouseenter="emitHighlight(ids.PROB_D)"
+                         @mouseleave="emitUnhighlight">
+                       {{probDiseasedTxt}}
+                   </span>
+                   *
+                   <span class="prob-pos-given-diseased prob-term"
+                         :class="{ highlighted: highlightedProbId === ids.PROB_POS_GIVEN_D }"
+                         @mouseenter="emitHighlight(ids.PROB_POS_GIVEN_D)"
+                         @mouseleave="emitUnhighlight">
+                       {{probPositiveGivenDiseasedTxt}}
+                   </span>
                </td>
                <td rowspan="2" nowrap="nowrap"> &nbsp; = &nbsp;</td>
                <td rowspan="2" width="100%">
-                   <span class="prob-diseased-result" :style='{color: worryAttrs.color}'>{{probDiseasedGivenPositiveTxt}}</span>
+                   <span class="prob-diseased-result prob-term"
+                         :class="{ highlighted: highlightedProbId === ids.PROB_D_GIVEN_POS }"
+                         :style='{color: worryAttrs.color}'
+                         @mouseenter="emitHighlight(ids.PROB_D_GIVEN_POS)"
+                         @mouseleave="emitUnhighlight">
+                       {{probDiseasedGivenPositiveTxt}}
+                   </span>
                    chance you're actually infected.
                    <span class="prob-diseased-worry" :style='{color: worryAttrs.color}'>{{worryAttrs.howMuch}}</span>
                </td>
            </tr>
            <tr>
-               <td class="upper_line">p(<span class="positive">positive</span>)</td>
-               <td class="upper_line"><span class="prob-positive">{{probPositiveTxt}}</span></td>
+               <td class="upper_line">
+                   <span class="prob-term"
+                         :class="{ highlighted: highlightedProbId === ids.PROB_POS }"
+                         @mouseenter="emitHighlight(ids.PROB_POS)"
+                         @mouseleave="emitUnhighlight">
+                       p(<span class="positive">positive</span>)
+                   </span>
+               </td>
+               <td class="upper_line">
+                   <span class="prob-positive prob-term"
+                         :class="{ highlighted: highlightedProbId === ids.PROB_POS }"
+                         @mouseenter="emitHighlight(ids.PROB_POS)"
+                         @mouseleave="emitUnhighlight">
+                       {{probPositiveTxt}}
+                   </span>
+               </td>
            </tr>
        </table>
    </div>`,
@@ -32,6 +81,27 @@ export default {
     props: {
         stats: { type: Object, required: true },
         totalPopulation: { type: Number, required: true },
+        highlightedProbId: { default: null },
+    },
+
+    data() {
+        return {
+            ids: {
+                PROB_D: diseaseConsts.PROB_D,
+                PROB_D_GIVEN_POS: diseaseConsts.PROB_D_GIVEN_POS,
+                PROB_POS_GIVEN_D: diseaseConsts.PROB_POS_GIVEN_D,
+                PROB_POS: diseaseConsts.PROB_POS,
+            },
+        };
+    },
+
+    methods: {
+        emitHighlight(id) {
+            this.$emit('highlight-prob', id);
+        },
+        emitUnhighlight() {
+            this.$emit('unhighlight-prob');
+        },
     },
 
     computed: {
