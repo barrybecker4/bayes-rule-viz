@@ -1,9 +1,12 @@
 import { addLinks } from './sankey/links.js'
 import { addNodes } from './sankey/nodes.js'
-import { FLOW_STYLES, LEGEND_ENTRIES } from './sankey/flowStyles.js'
+import { FLOW_STYLES, LEGEND_ENTRIES, HIGHLIGHT_DIM_OPACITY } from './sankey/flowStyles.js'
 
 const DURATION = 300;
 const margin = { top: 10, right: 10, bottom: 10, left: 10 };
+
+/** All four outcome flows use dim-siblings emphasis on hover. */
+const EMPHASIS_LINK_IDS = new Set(Object.keys(FLOW_STYLES));
 
 export default {
 
@@ -47,8 +50,9 @@ export default {
                     describe: entry.describe,
                     alert: entry.alert,
                     count: Math.round(this.stats[entry.countKey]).toLocaleString(),
+                    // Solid swatches so legend matches the shared hex (ignore ribbon opacity)
                     dotColor: style.stroke,
-                    dotOpacity: style.opacity,
+                    dotOpacity: 1,
                 };
             });
         },
@@ -127,17 +131,33 @@ export default {
         },
 
         doHighlight(id) {
-            const style = FLOW_STYLES[id];
-            const baseOpacity = style ? style.opacity : 0.7;
+            if (!EMPHASIS_LINK_IDS.has(id)) {
+                return;
+            }
+            // Dim siblings so the focused flow reads clearly.
+            d3.selectAll("#sankey-view path.link").transition().duration(DURATION)
+                .style("stroke-opacity", HIGHLIGHT_DIM_OPACITY);
+            d3.selectAll("#sankey-view path.link-outline").transition().duration(DURATION)
+                .style("stroke-opacity", HIGHLIGHT_DIM_OPACITY);
             d3.select("#sankey-view path.link." + id).transition().duration(DURATION)
-                .style("stroke-opacity", Math.min(1, baseOpacity + 0.15));
+                .style("stroke-opacity", 1);
+            d3.select("#sankey-view path.link-outline." + id).transition().duration(DURATION)
+                .style("stroke-opacity", 1);
         },
 
         doUnhighlight(id) {
-            const style = FLOW_STYLES[id];
-            const baseOpacity = style ? style.opacity : 0.7;
-            d3.select("#sankey-view path.link." + id).transition().duration(DURATION)
-                .style("stroke-opacity", baseOpacity);
+            if (!EMPHASIS_LINK_IDS.has(id)) {
+                return;
+            }
+            d3.selectAll("#sankey-view path.link").each(function () {
+                const el = d3.select(this);
+                const classes = (el.attr("class") || "").split(/\s+/);
+                const linkId = classes.find((c) => FLOW_STYLES[c]);
+                const base = linkId && FLOW_STYLES[linkId] ? FLOW_STYLES[linkId].opacity : 0.7;
+                el.transition().duration(DURATION).style("stroke-opacity", base);
+            });
+            d3.selectAll("#sankey-view path.link-outline").transition().duration(DURATION)
+                .style("stroke-opacity", 0.9);
         },
     },
 }

@@ -1,6 +1,24 @@
 import diseaseConsts from '../../diseaseConsts.js'
 
 /**
+ * Opacity for non-focused Sankey flows while one outcome is highlighted.
+ * Lower = stronger emphasis on the hovered outcome.
+ */
+export const HIGHLIGHT_DIM_OPACITY = 0.18;
+
+/**
+ * Opacity for non-focused Venn wedges / underlay circles while highlighting.
+ * Lower than the Sankey value because translucent stacked circles still show through.
+ */
+export const HIGHLIGHT_DIM_OPACITY_VENN = 0.08;
+
+/**
+ * Shared resting opacity for true-negative green (Sankey ribbon + Venn population).
+ * Highlighted state uses 1 so it matches the solid legend swatch.
+ */
+export const TRUE_NEGATIVE_OPACITY = 0.85;
+
+/**
  * Single source of truth for Sankey flow ribbon paint + legend dots.
  * @type {Record<string, { stroke: string, opacity: number, dashedOutline?: { color: string, dasharray: string } }>}
  */
@@ -23,7 +41,7 @@ export const FLOW_STYLES = {
     },
     [diseaseConsts.HEALTHY_TEST_NEG]: {
         stroke: diseaseConsts.TRUE_NEGATIVE_COLOR,
-        opacity: 0.7,
+        opacity: TRUE_NEGATIVE_OPACITY,
     },
 };
 

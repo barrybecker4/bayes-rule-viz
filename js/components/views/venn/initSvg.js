@@ -1,6 +1,7 @@
 import diseaseConsts from '../../diseaseConsts.js'
 import { POP_LABEL_X, POP_LABEL_Y } from './layout.js'
 import floatingTooltip from '../floatingTooltip.js'
+import { TRUE_NEGATIVE_OPACITY } from '../sankey/flowStyles.js'
 
 const margin = { top: 10, bottom: 10, left: 10 };
 
@@ -44,7 +45,7 @@ export function initVennSvg(el, totalPopulation, handlers) {
 
     svg.append("circle")
         .attr("class", diseaseConsts.WHOLE_POPULATION)
-        .attr("fill-opacity", 0.35)
+        .attr("fill-opacity", TRUE_NEGATIVE_OPACITY)
         .attr("fill", diseaseConsts.WHOLE_POPULATION_COLOR)
         .on("mouseover", popTips.mouseover)
         .on("mousemove", popTips.mousemove)
@@ -101,8 +102,8 @@ export function initVennSvg(el, totalPopulation, handlers) {
 
     svg.append("path")
         .attr("class", diseaseConsts.DISEASED_TEST_POS)
-        .attr("fill-opacity", 0.45)
-        .attr("fill", diseaseConsts.DISEASED_TEST_POS_COLOR)
+        .attr("fill-opacity", 1)
+        .attr("fill", diseaseConsts.TRUE_POSITIVE_COLOR)
         .style("cursor", "pointer")
         .on("mouseover", tpTips.mouseover)
         .on("mousemove", tpTips.mousemove)
@@ -117,8 +118,8 @@ export function initVennSvg(el, totalPopulation, handlers) {
 
     svg.append("path")
         .attr("class", diseaseConsts.DISEASED_TEST_NEG)
-        .attr("fill-opacity", 0.5)
-        .attr("fill", "#e57373")
+        .attr("fill-opacity", 1)
+        .attr("fill", diseaseConsts.FALSE_NEGATIVE_COLOR)
         .style("cursor", "pointer")
         .on("mouseover", fnTips.mouseover)
         .on("mousemove", fnTips.mousemove)
@@ -133,8 +134,8 @@ export function initVennSvg(el, totalPopulation, handlers) {
 
     svg.append("path")
         .attr("class", diseaseConsts.HEALTHY_TEST_POS)
-        .attr("fill-opacity", 0.2)
-        .attr("fill", diseaseConsts.HEALTHY_TEST_POS_COLOR)
+        .attr("fill-opacity", 1)
+        .attr("fill", diseaseConsts.FALSE_POSITIVE_COLOR)
         .style("cursor", "pointer")
         .on("mouseover", fpTips.mouseover)
         .on("mousemove", fpTips.mousemove)

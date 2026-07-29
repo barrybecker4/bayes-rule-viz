@@ -8,11 +8,11 @@ export default {
                   <div class="note-section">
                       <h4>Terminology</h4>
                       <ul>
+                          <li><strong>p(<span class="diseased">D</span>)</strong>:
+                               prevalence, the base rate (prior).
+                           </li>
                            <li><strong>p(<span class="diseased">D</span> | <span class="positive">positive</span>)</strong>:
                                probability of having the disease given a positive test — what we want.
-                           </li>
-                           <li><strong>p(<span class="diseased">D</span>)</strong>:
-                               prevalence, the base rate (prior).
                            </li>
                            <li><strong>p(<span class="positive">positive</span> | <span class="diseased">D</span>)</strong>:
                                test sensitivity.
