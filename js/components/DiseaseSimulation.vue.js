@@ -31,7 +31,7 @@ export default {
                 </div>
                 <div class="input-line">
                     <div class="input-header">
-                        <label for="test-accuracy-slider">Test accuracy</label>
+                        <label for="test-accuracy-slider">Test accuracy (sensitivity &amp; specificity)</label>
                         <span id="test-accuracy" class="slider-value">{{initialTestAccuracy}}%</span>
                     </div>
                     <div id="test-accuracy-slider" class="slider"></div>

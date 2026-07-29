@@ -27,6 +27,11 @@ body {
     color: #1976d2;
 }
 
+.negative {
+    font-weight: bold;
+    color: #9e9e9e;
+}
+
 .inputs {
     width: 100%;
     margin-bottom: 30px;
