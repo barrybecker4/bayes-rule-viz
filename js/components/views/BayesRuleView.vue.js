@@ -2,7 +2,7 @@ import diseaseConsts from '../diseaseConsts.js'
 
 export default {
 
-    template: `<div>
+    template: `<div id="bayes-rule-view">
        <table class="bayes-rule-exp" align="center" cellpadding="0" cellspacing="0">
            <tr>
                <td rowspan="2" nowrap="nowrap">
@@ -17,7 +17,8 @@ export default {
                </td>
                <td rowspan="2" nowrap="nowrap"> &nbsp; = &nbsp;</td>
                <td rowspan="2" width="100%">
-                   <span class="prob-diseased-result">{{probDiseasedGivenPositiveTxt}}</span>&nbsp; chance that you are infected.
+                   <span class="prob-diseased-result" :style='{color: worryAttrs.color}'>{{probDiseasedGivenPositiveTxt}}</span>
+                   chance you're actually infected.
                    <span class="prob-diseased-worry" :style='{color: worryAttrs.color}'>{{worryAttrs.howMuch}}</span>
                </td>
            </tr>
@@ -62,33 +63,26 @@ export default {
             return (100 * this.numDiseased * this.probPositiveGivenDiseased) / this.numPositive;
         },
         probDiseasedGivenPositiveTxt() {
-            return diseaseConsts.format(this.probDiseasedGivenPositive, 2) + "%  ";
+            return diseaseConsts.format(this.probDiseasedGivenPositive, 2) + "%";
         },
         worryAttrs() {
-            let howMuch = "Panic!!!";
-            let color = "#dd0000";
             const prob = this.probDiseasedGivenPositive;
-
-            if (prob <= 5) {
-                howMuch = "Don't worry at all!";
-                color = "#00dd00";
-            } else if (prob <= 10) {
-                howMuch = "Don't worry.";
-                color = "#22cc00";
-            } else if (prob <= 15) {
-                howMuch = "Perhaps you should worry a little...";
-                color = "#77aa00";
-            } else if (prob <= 20) {
-                howMuch = "Be concerned, but don't panic.";
-                color = "#997700";
-            } else if (prob <= 50) {
-                howMuch = "You should worry.";
-                color = "#bb6600";
-            } else if (prob <= 80) {
-                howMuch = "Yes, you should be very worried.";
-                color = "#cc3300";
+            if (prob < 5) {
+                return {
+                    howMuch: "Don't worry at all — very unlikely you have it.",
+                    color: "#2e7d32",
+                };
             }
-            return { howMuch, color };
+            if (prob < 30) {
+                return {
+                    howMuch: "Worth taking seriously — ask your doctor about a confirmatory test.",
+                    color: "#f9a825",
+                };
+            }
+            return {
+                howMuch: "High concern — follow up with your doctor promptly.",
+                color: "#c62828",
+            };
         },
     },
 }

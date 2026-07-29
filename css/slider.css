@@ -1,42 +1,45 @@
 .ui-slider-horizontal {
-    height: 8px;
+    height: 4px;
     width: 100%;
-    max-width: 420px;
-    border-radius: 4px;
-    background: #e0e0e0;
+    max-width: none;
+    border-radius: 2px;
+    background: #bbdefb;
     border: none;
-    margin-top: 10px;
-    margin-bottom: 10px;
+    margin: 0;
 }
 
 .ui-slider .ui-slider-handle {
     height: 18px;
     width: 18px;
-    top: -5px;
+    top: -7px;
+    margin-left: -9px;
     border-radius: 50%;
-    background: #4285f4;
-    border: none;
+    background: #1976d2;
+    border: 2px solid #fff;
     cursor: pointer;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-    transition: background 0.2s ease;
+    box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.22);
+    transition: background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .ui-slider .ui-slider-handle:hover,
 .ui-slider .ui-slider-handle:focus {
-    background: #3367d6;
+    background: #1565c0;
     outline: none;
+    box-shadow: 0 0 0 5px rgba(25, 118, 210, 0.3);
 }
 
 .slider {
-    float: right;
-    margin-left: 15px;
+    float: none;
+    width: 100%;
+    margin: 0;
+    clear: both;
 }
 
 .tooltip {
     position: absolute;
     z-index: 1020;
     display: block;
-    padding: 0px;
+    padding: 0;
     font-size: 12px;
     margin-top: -6px;
     bottom: 120%;
@@ -64,7 +67,7 @@
 .tooltip-inner {
     max-width: 200px;
     padding: 8px 12px;
-    color: #333;
+    color: #1976d2;
     text-align: center;
     text-decoration: none;
     background-color: #ffffff;

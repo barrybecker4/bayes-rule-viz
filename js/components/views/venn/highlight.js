@@ -13,11 +13,18 @@ export function doHighlight(id) {
     const styles = {};
     const svg = getSvg();
     switch (id) {
+        case diseaseConsts.WHOLE_POPULATION:
         case diseaseConsts.HEALTHY_TEST_NEG:
-            styles.fillOpacity = 0.4;
+            styles.fillOpacity = 0.5;
             styles.strokeWidth = 3;
             styles.strokeOpacity = 0.6;
-            break;
+            d3.select("#venn-diagram-view ." + diseaseConsts.WHOLE_POPULATION)
+                .transition().duration(DURATION)
+                .style("stroke", "black")
+                .style("fill-opacity", styles.fillOpacity)
+                .style("stroke-width", styles.strokeWidth)
+                .style("stroke-opacity", styles.strokeOpacity);
+            return;
         case diseaseConsts.DISEASED_TEST_POS:
             styles.fillOpacity = 1.0;
             styles.strokeWidth = 1;
@@ -47,7 +54,7 @@ export function doHighlight(id) {
                 .style("stroke-opacity", 0.3);
             break;
         default:
-            throw "Unexpected style: " + id;
+            return;
     }
     d3.select("#venn-diagram-view ." + id).transition().duration(DURATION)
         .style("stroke", "black")
@@ -63,22 +70,26 @@ export function doUnhighlight(id) {
     const styles = {};
     const svg = getSvg();
     switch (id) {
+        case diseaseConsts.WHOLE_POPULATION:
         case diseaseConsts.HEALTHY_TEST_NEG:
-            styles.fillOpacity = 0.3;
-            styles.strokeWidth = 0;
-            styles.strokeOpacity = 0.0;
-            break;
+            d3.select("#venn-diagram-view ." + diseaseConsts.WHOLE_POPULATION)
+                .transition().duration(DURATION)
+                .style("stroke", "none")
+                .style("fill-opacity", 0.35)
+                .style("stroke-width", 0)
+                .style("stroke-opacity", 0);
+            return;
         case diseaseConsts.DISEASED_TEST_POS:
-            styles.fillOpacity = 0.2;
+            styles.fillOpacity = 0.45;
             styles.strokeWidth = 0;
             styles.strokeOpacity = 0.0;
             svg.select("circle.test-positive-circle").transition("tooltip").duration(DURATION)
-                .attr("fill-opacity", 0.3)
+                .attr("fill-opacity", 0.25)
                 .style("stroke-width", 0)
                 .style("stroke-opacity", 0.0);
             break;
         case diseaseConsts.HEALTHY_TEST_POS:
-            styles.fillOpacity = 0.1;
+            styles.fillOpacity = 0.2;
             styles.strokeWidth = 0;
             styles.strokeOpacity = 0.0;
             svg.select("circle.test-positive-circle").transition("tooltip").duration(DURATION)
@@ -94,7 +105,7 @@ export function doUnhighlight(id) {
                 .style("stroke-opacity", 0.0);
             break;
         default:
-            throw "Unexpected style: " + id;
+            return;
     }
     d3.select("#venn-diagram-view ." + id).transition().duration(DURATION)
         .style("stroke", "none")

@@ -1,17 +1,55 @@
-import { addColorGradients } from './sankey/gradients.js'
 import { addLinks } from './sankey/links.js'
 import { addNodes } from './sankey/nodes.js'
+import { FLOW_STYLES, LEGEND_ENTRIES } from './sankey/flowStyles.js'
 
 const DURATION = 300;
 const margin = { top: 10, right: 10, bottom: 10, left: 10 };
 
 export default {
 
-    template: `<div id="sankey-view"></div>`,
+    template: `
+        <div id="sankey-view">
+            <h3 class="chart-panel-title">Sankey: where do the 100,000 people end up?</h3>
+            <div class="chart-svg-wrap" ref="svgWrap"></div>
+            <div class="sankey-legend">
+                <div
+                    v-for="entry in legendRows"
+                    :key="entry.id"
+                    class="sankey-legend-row"
+                    :class="{ alert: entry.alert }">
+                    <span
+                        class="sankey-legend-dot"
+                        :style="{ background: entry.dotColor, opacity: entry.dotOpacity }">
+                    </span>
+                    <span>
+                        <strong>{{ entry.label }}: {{ entry.count }}</strong>
+                        — {{ entry.describe }}
+                    </span>
+                </div>
+            </div>
+        </div>`,
 
     props: {
         graph: { type: Object, required: true },
+        stats: { type: Object, required: true },
         highlightedId: { type: String, default: null },
+    },
+
+    computed: {
+        legendRows() {
+            return LEGEND_ENTRIES.map((entry) => {
+                const style = FLOW_STYLES[entry.id];
+                return {
+                    id: entry.id,
+                    label: entry.label,
+                    describe: entry.describe,
+                    alert: entry.alert,
+                    count: Math.round(this.stats[entry.countKey]).toLocaleString(),
+                    dotColor: style.stroke,
+                    dotOpacity: style.opacity,
+                };
+            });
+        },
     },
 
     mounted() {
@@ -42,18 +80,17 @@ export default {
 
     methods: {
         init() {
-            const svg = d3.selectAll("#sankey-view").append("svg")
+            const wrap = this.$refs.svgWrap;
+            const svg = d3.select(wrap).append("svg")
                 .append("g")
                 .attr("transform",
                     "translate(" + margin.left + "," + margin.top + ")");
 
-            // Keep D3 objects off Vue's reactive data() — observing them breaks selections
             this._sankey = d3.sankey()
                 .nodeWidth(15)
                 .nodePadding(30);
-            this._defs = svg.append("defs");
-            this._linksEl = svg.append("g");
-            this._nodesEl = svg.append("g");
+            this._linksEl = svg.append("g").attr("class", "links");
+            this._nodesEl = svg.append("g").attr("class", "nodes");
 
             window.addEventListener('resize', this.render);
         },
@@ -62,13 +99,13 @@ export default {
             if (!this._sankey) {
                 return;
             }
-            const el = this.$el;
-            const chartWidth = el.clientWidth;
-            const chartHeight = el.clientHeight;
+            const wrap = this.$refs.svgWrap;
+            const chartWidth = wrap.clientWidth;
+            const chartHeight = wrap.clientHeight;
             const width = chartWidth - margin.left - margin.right;
             const height = chartHeight - margin.top - margin.bottom;
 
-            d3.select("#" + el.id + " svg")
+            d3.select(wrap).select("svg")
                 .attr("width", chartWidth)
                 .attr("height", chartHeight);
 
@@ -83,21 +120,22 @@ export default {
                 emitUnhighlight: (id) => this.$emit('unhighlight', id),
             };
 
-            addColorGradients(this._defs, this.graph.links);
             addLinks(this._linksEl, this._sankey, this.graph.links, handlers);
             addNodes(this._nodesEl, this._sankey, this.graph.nodes, width);
         },
 
         doHighlight(id) {
-            d3.select("#sankey-view ." + id).transition().duration(DURATION)
-                .style("stroke-opacity", function (d) {
-                    return d.target.node == "4" ? 0.45 : 0.7;
-                });
+            const style = FLOW_STYLES[id];
+            const baseOpacity = style ? style.opacity : 0.7;
+            d3.select("#sankey-view path.link." + id).transition().duration(DURATION)
+                .style("stroke-opacity", Math.min(1, baseOpacity + 0.15));
         },
 
         doUnhighlight(id) {
-            d3.select("#sankey-view ." + id).transition().duration(DURATION)
-                .style("stroke-opacity", 0.3);
+            const style = FLOW_STYLES[id];
+            const baseOpacity = style ? style.opacity : 0.7;
+            d3.select("#sankey-view path.link." + id).transition().duration(DURATION)
+                .style("stroke-opacity", baseOpacity);
         },
     },
 }

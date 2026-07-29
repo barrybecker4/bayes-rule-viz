@@ -28,22 +28,22 @@ table.fraction {
 }
 
 .prob-diseased-result {
-    font-size: 24px;
+    font-size: 28px;
     font-weight: bold;
     padding: 0 5px;
     border-radius: 4px;
-    background: rgba(0,0,0,0.05);
+    transition: color 0.25s ease;
 }
 
 .prob-diseased-worry {
-    font-size: 24px;
-    padding: 10px;
-    margin-left: 15px;
+    font-size: 18px;
+    padding: 10px 0;
+    margin-left: 0;
     font-style: italic;
     font-weight: 500;
     border-radius: 4px;
-    display: inline-block;
-    transition: background-color 0.3s ease;
+    display: block;
+    transition: color 0.25s ease;
 }
 
 .bayesian-formula {

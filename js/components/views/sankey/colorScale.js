@@ -5,16 +5,14 @@ const colorScale = d3.scale.ordinal()
     .range([
         diseaseConsts.DISEASED_COLOR,
         diseaseConsts.HEALTHY_COLOR,
-        diseaseConsts.TEST_NEG_DISEASED_COLOR,
         diseaseConsts.POSITIVE_COLOR,
-        diseaseConsts.TEST_NEG_HEALTHY_COLOR,
+        diseaseConsts.TEST_NEG_COLOR,
     ])
     .domain([
         diseaseConsts.DISEASED,
         diseaseConsts.HEALTHY,
-        diseaseConsts.TEST_NEG_DISEASED,
         diseaseConsts.TEST_POS,
-        diseaseConsts.TEST_NEG_HEALTHY,
+        diseaseConsts.TEST_NEG,
     ]);
 
 /**
@@ -27,8 +25,4 @@ export function nodeColor(d) {
 
 export function getLinkId(d) {
     return d.source.id + "--" + d.target.id;
-}
-
-export function getGradientLinkId(d) {
-    return "gradient-" + getLinkId(d);
 }

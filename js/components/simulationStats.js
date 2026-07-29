@@ -42,16 +42,16 @@ export function computeStats({ probDiseased, testAccuracy, totalPopulation }) {
 }
 
 /**
- * Build sankey link objects from simulation stats.
+ * Build sankey link objects from simulation stats (4 nodes: D, H, Pos, Neg).
  * @param {SimulationStats} stats
  * @returns {GraphLink[]}
  */
 export function buildGraphLinks(stats) {
     return [
-        { source: 0, target: 2, value: stats.testNegButDiseased },
-        { source: 0, target: 3, value: stats.testPositiveAndDiseased },
-        { source: 1, target: 3, value: stats.testPositiveButHealthy },
-        { source: 1, target: 4, value: stats.testNegAndHealthy },
+        { source: 0, target: 2, value: stats.testPositiveAndDiseased },
+        { source: 0, target: 3, value: stats.testNegButDiseased },
+        { source: 1, target: 2, value: stats.testPositiveButHealthy },
+        { source: 1, target: 3, value: stats.testNegAndHealthy },
     ];
 }
 

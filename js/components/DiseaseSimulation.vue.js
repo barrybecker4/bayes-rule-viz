@@ -23,13 +23,17 @@ export default {
         <div class="disease-simulation">
             <div class="inputs">
                 <div class="input-line">
-                    <label for="probability-diseased-slider">Disease prevalence in population:</label>
-                    <span id="probability-diseased" class="slider-value">{{initialPctDiseased}}%</span>
+                    <div class="input-header">
+                        <label for="probability-diseased-slider">Disease prevalence in population</label>
+                        <span id="probability-diseased" class="slider-value">{{initialPctDiseased}}%</span>
+                    </div>
                     <div id="probability-diseased-slider" class="slider"></div>
                 </div>
                 <div class="input-line">
-                    <label for="test-accuracy-slider">Test accuracy:</label>
-                    <span id="test-accuracy" class="slider-value">{{initialTestAccuracy}}%</span>
+                    <div class="input-header">
+                        <label for="test-accuracy-slider">Test accuracy</label>
+                        <span id="test-accuracy" class="slider-value">{{initialTestAccuracy}}%</span>
+                    </div>
                     <div id="test-accuracy-slider" class="slider"></div>
                 </div>
             </div>
@@ -39,6 +43,7 @@ export default {
             <div class="visualization-container">
                 <sankey-view
                     :graph="graph"
+                    :stats="stats"
                     :highlighted-id="highlightedId"
                     @highlight="onHighlight"
                     @unhighlight="onUnhighlight">

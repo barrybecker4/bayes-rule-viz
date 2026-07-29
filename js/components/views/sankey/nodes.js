@@ -1,6 +1,27 @@
 import { nodeColor } from './colorScale.js'
+import floatingTooltip from '../floatingTooltip.js'
 
 const DURATION = 300;
+
+/**
+ * @param {{ name: string, value: number, id: string }} d
+ * @returns {string}
+ */
+function nodeTooltipText(d) {
+    const count = Math.round(d.value).toLocaleString();
+    switch (d.id) {
+        case "diseased":
+            return "Diseased: " + count + " — people who have the disease";
+        case "healthy":
+            return "Healthy: " + count + " — people who do not have the disease";
+        case "test-positive":
+            return "Test positive: " + count + " — people who tested positive";
+        case "test-negative":
+            return "Test negative: " + count + " — people who tested negative";
+        default:
+            return d.name + ": " + count;
+    }
+}
 
 /**
  * Bind and draw sankey nodes.
@@ -27,24 +48,30 @@ export function addNodes(nodesEl, sankey, graphNodes, chartWidth) {
         .style("stroke", function (d) {
             return d3.rgb(d.color).darker(1);
         })
-        .on("mouseover", function () {
+        .on("mouseover", function (d) {
             d3.select(this).transition("tooltip").duration(DURATION)
                 .style("fill-opacity", 0.9);
+            floatingTooltip.show(nodeTooltipText(d), d3.event.clientX, d3.event.clientY);
+        })
+        .on("mousemove", function () {
+            floatingTooltip.move(d3.event.clientX, d3.event.clientY);
         })
         .on("mouseout", function () {
             d3.select(this).transition("tooltip").duration(DURATION)
                 .style("fill-opacity", 0.5);
-        })
-        .append("title");
-
-    nodes.select("rect title")
-        .text(function (d) {
-            return d.name + "\n" + d.value.toLocaleString();
+            floatingTooltip.hide();
         });
 
     nodes.select("rect")
         .attr("height", function (d) {
-            return d.dy;
+            return Math.max(0, d.dy);
+        });
+
+    // Update fill if colors changed
+    nodes.select("rect")
+        .style("fill", nodeColor)
+        .style("stroke", function (d) {
+            return d3.rgb(d.color).darker(1);
         });
 
     nodeG.append("text")
@@ -64,5 +91,8 @@ export function addNodes(nodesEl, sankey, graphNodes, chartWidth) {
     nodes.select("text")
         .attr("y", function (d) {
             return d.dy / 2;
+        })
+        .text(function (d) {
+            return d.name;
         });
 }
