@@ -82,6 +82,7 @@ export default {
             <notes-content
                 :test-positive="stats.testPositive"
                 :total-population="totalPopulation"
+                :test-accuracy="testAccuracy"
                 :highlighted-prob-id="highlightedProbId"
                 @highlight-prob="onHighlightProb"
                 @unhighlight-prob="onUnhighlightProb">

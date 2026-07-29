@@ -39,7 +39,7 @@ export default {
                                        p(<span class="positive">positive</span>|<span class="diseased">D</span>)
                                    </span>
                                </strong>:
-                               test sensitivity.
+                               test sensitivity = <span class="formula">{{testAccuracyPct}}</span>
                            </li>
                            <li>
                                <strong>
@@ -50,7 +50,7 @@ export default {
                                        p(<span class="negative">negative</span>|<span class="healthy">H</span>)
                                    </span>
                                </strong>:
-                               test specificity.
+                               test specificity = <span class="formula">{{testAccuracyPct}}</span>
                            </li>
                            <li>
                                <strong>
@@ -81,6 +81,7 @@ export default {
     props: {
         testPositive: { type: Number, required: true },
         totalPopulation: { type: Number, required: true },
+        testAccuracy: { type: Number, required: true },
         highlightedProbId: { default: null },
     },
 
@@ -108,6 +109,9 @@ export default {
     computed: {
         probPositive() {
             return diseaseConsts.format(this.testPositive / this.totalPopulation, 4);
+        },
+        testAccuracyPct() {
+            return diseaseConsts.format(this.testAccuracy * 100, 1) + "%";
         },
     },
 }
