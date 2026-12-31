@@ -104,7 +104,8 @@ body {
 #sankey-view, #venn-diagram-view {
     flex: 1;
     min-width: 300px;
-    height: 600px;
+    /* DiseaseSimulation sets --chart-height to the height left below the Bayes rule */
+    height: var(--chart-height, 600px);
     background: #fff;
     border: 1px solid #e0e0e0;
     border-radius: 8px;

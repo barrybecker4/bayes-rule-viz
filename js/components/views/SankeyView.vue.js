@@ -64,7 +64,7 @@ export default {
     },
 
     beforeDestroy() {
-        window.removeEventListener('resize', this.render);
+        this._resizeObserver.disconnect();
     },
 
     watch: {
@@ -98,7 +98,9 @@ export default {
             this._linksEl = svg.append("g").attr("class", "links");
             this._nodesEl = svg.append("g").attr("class", "nodes");
 
-            window.addEventListener('resize', this.render);
+            // Re-render whenever the chart area changes size, so the diagram always fills it
+            this._resizeObserver = new ResizeObserver(() => this.render());
+            this._resizeObserver.observe(wrap);
         },
 
         render() {
