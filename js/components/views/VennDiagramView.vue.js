@@ -39,7 +39,7 @@ export default {
     },
 
     beforeDestroy() {
-        window.removeEventListener('resize', this.render);
+        this._resizeObserver.disconnect();
     },
 
     watch: {
@@ -67,7 +67,9 @@ export default {
                 getTooltipCounts: () => this._tooltipCounts,
             };
             initVennSvg(this.$refs.svgWrap, this.totalPopulation, handlers);
-            window.addEventListener('resize', this.render);
+            // Re-render whenever the chart area changes size, so the diagram always fills it
+            this._resizeObserver = new ResizeObserver(() => this.render());
+            this._resizeObserver.observe(this.$refs.svgWrap);
         },
 
         render() {

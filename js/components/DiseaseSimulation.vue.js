@@ -5,6 +5,12 @@ import SankeyView from './views/SankeyView.vue.js'
 import VennDiagramView from './views/VennDiagramView.vue.js'
 import NotesContent from './NotesContent.vue.js'
 
+/**
+ * Smallest usable chart height. If less space than this is left below the Bayes
+ * rule, the charts are sized to the viewport instead.
+ */
+const MIN_CHART_HEIGHT = 360;
+
 
 /**
  * Interactively visualize disease testing using Bayes' rule.
@@ -131,12 +137,43 @@ export default {
 
     mounted() {
         this.init();
+        this.updateChartHeight();
+        window.addEventListener('resize', this.updateChartHeight);
+        window.addEventListener('load', this.updateChartHeight);
+        if (document.fonts && document.fonts.ready) {
+            // Web fonts can change the height of the content above the charts
+            document.fonts.ready.then(this.updateChartHeight);
+        }
+    },
+
+    beforeDestroy() {
+        window.removeEventListener('resize', this.updateChartHeight);
+        window.removeEventListener('load', this.updateChartHeight);
     },
 
     methods: {
         init() {
             this.initializeInputSection(this.initialPctDiseased, this.initialTestAccuracy);
             this.syncGraphLinks();
+        },
+
+        /**
+         * Make the charts fill the height that remains below the Bayes rule.
+         * When the content above the charts already takes up most of the screen,
+         * give the charts the full viewport height instead, so that they fill the
+         * screen once they are scrolled into view.
+         */
+        updateChartHeight() {
+            const container = this.$el.querySelector('.visualization-container');
+            if (!container) {
+                return;
+            }
+            const top = container.getBoundingClientRect().top + window.pageYOffset;
+            const remaining = window.innerHeight - top;
+            const bodyMargin = parseFloat(window.getComputedStyle(document.body).marginBottom) || 0;
+
+            const height = remaining >= MIN_CHART_HEIGHT ? remaining : window.innerHeight - bodyMargin;
+            this.$el.style.setProperty('--chart-height', Math.round(height) + 'px');
         },
 
         /**
